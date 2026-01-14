@@ -1,9 +1,12 @@
+// ================== Load Env ==================
 require("dotenv").config();
 
+// ================== Imports ==================
 const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
 
+// ================== App Init ==================
 const app = express();
 const PORT = process.env.PORT || 5000;
 
@@ -20,12 +23,10 @@ app.get("/", (req, res) => {
 // ================== MongoDB Connection ==================
 mongoose
   .connect(process.env.MONGO_URI)
-  .then(() => {
-    console.log("🟢 Mongoose connected to DB");
-  })
-  .catch((err) => {
-    console.error("🔴 MongoDB connection error:", err);
-  });
+  .then(() => console.log("✅ MongoDB Connected"))
+  .catch((err) =>
+    console.error("❌ MongoDB Connection Error:", err.message)
+  );
 
 // ================== Schemas ==================
 
@@ -75,14 +76,7 @@ app.get("/api/prices", async (req, res) => {
       });
     }
 
-    res.json({
-      shreepur: prices.shreepur,
-      fatikroy: prices.fatikroy,
-      sarda: prices.sarda,
-      kumarghat: prices.kumarghat,
-      kanchanbari: prices.kanchanbari,
-      updatedAt: prices.updatedAt,
-    });
+    res.json(prices);
   } catch (err) {
     console.error("GET prices error:", err);
     res.status(500).json({ error: "Server error" });
